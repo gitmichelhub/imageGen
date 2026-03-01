@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=Cormorant+Garamond:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Orbitron:wght@500;700;900&family=Playfair+Display:wght@500;700;900&family=Share+Tech+Mono&display=swap');
+@import 'tailwindcss';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: radial-gradient(circle at 10% 20%, #ffffff 0.7px, transparent 0.8px),
+    radial-gradient(circle at 80% 60%, #000000 0.6px, transparent 0.7px);
+  background-size: 3px 3px, 4px 4px;
+}
+
+@keyframes gridMove {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(120px);
+  }
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes scanline {
+  from {
+    transform: translateY(-20%);
+  }
+  to {
+    transform: translateY(20%);
+  }
+}
