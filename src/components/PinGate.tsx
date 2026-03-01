@@ -83,29 +83,29 @@ export function PinGate({ children }: { children: ReactNode }) {
   if (verified) return <>{children}</>
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#f5f0e8]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#f5f0e8] px-6">
       <div className="pointer-events-none absolute -left-20 top-12 h-60 w-60 rounded-full bg-[#c4724e]/15 blur-2xl" />
       <div className="pointer-events-none absolute bottom-8 right-16 h-80 w-80 rounded-full bg-[#738761]/15 blur-3xl" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative w-full max-w-sm px-6 text-center"
+        className="relative w-full max-w-sm text-center"
       >
-        <p className="font-['DM_Sans'] text-xs uppercase tracking-[0.35em] text-[#6d795f]">
+        <p className="font-['DM_Sans'] text-[10px] uppercase tracking-[0.35em] text-[#6d795f] sm:text-xs">
           Terra Studio
         </p>
-        <h1 className="mt-2 font-['Libre_Baskerville'] text-3xl text-[#38422f]">
+        <h1 className="mt-2 font-['Libre_Baskerville'] text-2xl text-[#38422f] sm:text-3xl">
           Enter PIN
         </h1>
-        <p className="mt-2 font-['DM_Sans'] text-sm text-[#8f8069]">
+        <p className="mt-2 font-['DM_Sans'] text-xs text-[#8f8069] sm:text-sm">
           Enter the 4-digit code to access the studio
         </p>
 
         <motion.div
           animate={shake ? { x: [-12, 12, -8, 8, -4, 4, 0] } : {}}
           transition={{ duration: 0.5 }}
-          className="mt-8 flex justify-center gap-3"
+          className="mt-6 flex justify-center gap-2.5 sm:mt-8 sm:gap-3"
         >
           {digits.map((digit, i) => (
             <input
@@ -113,12 +113,13 @@ export function PinGate({ children }: { children: ReactNode }) {
               ref={(el) => { inputRefs.current[i] = el }}
               type="text"
               inputMode="numeric"
+              autoComplete="one-time-code"
               maxLength={1}
               value={digit}
               onChange={(e) => handleChange(i, e.target.value)}
               onKeyDown={(e) => handleKeyDown(i, e)}
               onPaste={i === 0 ? handlePaste : undefined}
-              className={`h-16 w-14 rounded-2xl border-2 bg-[#fffaf2] text-center font-['Libre_Baskerville'] text-2xl outline-none transition ${
+              className={`h-14 w-12 rounded-xl border-2 bg-[#fffaf2] text-center font-['Libre_Baskerville'] text-xl outline-none transition sm:h-16 sm:w-14 sm:rounded-2xl sm:text-2xl ${
                 error
                   ? 'border-[#c4724e] text-[#c4724e]'
                   : digit
